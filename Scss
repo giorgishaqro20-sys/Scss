@@ -1,0 +1,95 @@
+// ===============================
+// 1. ფერების კონფიგურაცია (Map)
+// ===============================
+$theme-colors: (
+  "primary": #3498db,
+  "danger": #e74c3c,
+  "success": #2ecc71
+);
+
+// ===============================
+// 2. ფუნქცია ფერის ამოსაღებად
+// ===============================
+@function get-color($key) {
+  @return map-get($theme-colors, $key);
+}
+
+// ===============================
+// 3. ცვლადები
+// ===============================
+$container-width: 1200px;
+$mobile-breakpoint: 768px;
+$border-light: #ececec;
+
+// ===============================
+// 4. Mixin (Responsive)
+// ===============================
+@mixin tablet {
+  @media (max-width: $mobile-breakpoint) {
+    @content;
+  }
+}
+
+// ===============================
+// 5. სტრუქტურა
+// ===============================
+.container {
+  max-width: $container-width;
+  margin: 0 auto;
+
+  @include tablet {
+    width: 100%;
+  }
+}
+
+// ===============================
+// 6. Grid სისტემა
+// ===============================
+.row {
+  display: flex;
+  gap: 20px;
+
+  @include tablet {
+    flex-direction: column;
+  }
+}
+
+.col-6 {
+  width: ($container-width / 2) - 20px;
+
+  @include tablet {
+    width: 100%;
+  }
+}
+
+// ===============================
+// 7. ღილაკების გენერაცია (Loop)
+// ===============================
+@each $name, $color in $theme-colors {
+  .btn-#{$name} {
+    background-color: $color;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+
+    &:hover {
+      background-color: darken($color, 15%);
+    }
+  }
+}
+
+// ===============================
+// 8. Placeholder (%extend)
+// ===============================
+%shared-card {
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card {
+  @extend %shared-card;
+  padding: 25px;
+  border: 1px solid $border-light;
+}
